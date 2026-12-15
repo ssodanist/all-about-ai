@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>첫 달 주간 성장 그래프</title>
+<meta name="claude:search" content="사업 시작 후 첫 한 달 동안 매주 약 20%씩 성장해 누적 79% 넘게 성장한 흐름을 보여주는 선 그래프입니다. 주차별 매출과 전주 대비 성장률을 마우스로 확인하고 표로도 볼 수 있습니다. 흰 바탕에 검은 선, 노란 강조 한 곳의 깔끔한 리포트 스타일입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f0f0ee);--mute:light-dark(#5f5f5c,#a3a39e);--plane:light-dark(#d8d8d4,#2c2c2a);--grid:light-dark(#e6e6e2,#333331);--line:light-dark(#111111,#f0f0ee);--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:40px 20px 56px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:500;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid var(--ink);margin-bottom:28px}
+.kpi{padding:14px 16px 16px 0}
+.kpi b{display:block;font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.main b{background:var(--hi);color:#111;display:table;padding:0 8px;margin-left:-2px}
+.plate{background:var(--plane);padding:20px 16px 12px}
+svg{display:block;width:100%;height:clamp(300px,48vw,440px);overflow:visible}
+.ax{fill:var(--mute);font-size:13px}.val{fill:var(--ink);font-size:14px;font-weight:700}.g{fill:var(--ink);font-size:13px;font-weight:500}
+.tip{position:fixed;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:8px 10px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .12s}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+details{margin-top:24px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+</style></head><body>
+<main>
+<h1>첫 달, 매주 약 20%씩 성장해 누적 79.3% 성장</h1>
+<p class="lede">사업 시작 1주차 주간 매출 1,000만 원에서 4주차 1,793만 원으로 늘었습니다. 주당 20~23.5%의 성장이 세 번 복리로 쌓인 결과입니다.</p>
+<div class="kpis">
+ <div class="kpi main"><b>+79.3%</b><span>1주차 대비 4주차 성장</span></div>
+ <div class="kpi"><b>+21.5%</b><span>주평균 성장률 (복리)</span></div>
+ <div class="kpi"><b>1,793만 원</b><span>4주차 주간 매출</span></div>
+</div>
+<div class="plate"><svg id="c" role="img" aria-label="주차별 주간 매출 선 그래프: 1주차 1,000만 원, 2주차 1,210만 원, 3주차 1,452만 원, 4주차 1,793만 원"></svg></div>
+<p class="note">예시 수치입니다. 주간 매출(만 원) 기준, 선 사이 숫자는 전주 대비 성장률.</p>
+<details><summary>표로 보기</summary>
+<table><thead><tr><th>주차</th><th>주간 매출(만 원)</th><th>전주 대비</th><th>1주차 대비 누적</th></tr></thead><tbody id="tb"></tbody></table>
+</details>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+{
+const D=[{w:"1주차",v:1000},{w:"2주차",v:1210},{w:"3주차",v:1452},{w:"4주차",v:1793}];
+const f=n=>n.toLocaleString("ko-KR");
+const pct=(a,b)=>((b/a-1)*100).toFixed(1);
+document.getElementById("tb").innerHTML=D.map((d,i)=>`<tr><td>${d.w}</td><td>${f(d.v)}</td><td>${i?"+"+pct(D[i-1].v,d.v)+"%":"–"}</td><td>${i?"+"+pct(D[0].v,d.v)+"%":"기준"}</td></tr>`).join("");
+const svg=document.getElementById("c"),tip=document.getElementById("tip"),NS="http://www.w3.org/2000/svg";
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight,m={l:52,r:28,t:36,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const ymax=2000,x=i=>m.l+iw*(i/(D.length-1)),y=v=>m.t+ih*(1-v/ymax);
+ let s="";
+ for(let t=0;t<=ymax;t+=500)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="${t?1:1.5}"/><text class="ax" x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${f(t)}</text>`;
+ const pts=D.map((d,i)=>[x(i),y(d.v)]);
+ s+=`<path d="M${pts.map(p=>p.join(",")).join("L")}L${x(D.length-1)},${y(0)}L${x(0)},${y(0)}Z" fill="var(--line)" opacity=".07"/>`;
+ s+=`<path d="M${pts.map(p=>p.join(",")).join("L")}" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ D.forEach((d,i)=>{
+  if(i){const mx=(pts[i-1][0]+pts[i][0])/2,my=(pts[i-1][1]+pts[i][1])/2;s+=`<text class="g" x="${mx}" y="${my+22}" text-anchor="middle">+${pct(D[i-1].v,d.v)}%</text>`}
+  const last=i===D.length-1;
+  s+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${last?8:5.5}" fill="${last?"var(--hi)":"var(--line)"}" stroke="var(--plane)" stroke-width="2"/>`;
+  s+=`<text class="val" x="${pts[i][0]}" y="${pts[i][1]-16}" text-anchor="${i===0?"start":last?"end":"middle"}">${f(d.v)}</text>`;
+  s+=`<text class="ax" x="${pts[i][0]}" y="${H-m.b+22}" text-anchor="${i===0?"start":last?"end":"middle"}">${d.w}</text>`;
+  s+=`<rect data-i="${i}" x="${pts[i][0]-iw/(D.length-1)/2}" y="${m.t}" width="${iw/(D.length-1)}" height="${ih}" fill="transparent"/>`;
+ });
+ svg.innerHTML=s;
+}
+svg.addEventListener("pointermove",e=>{const r=e.target.closest("rect[data-i]");if(!r){tip.style.opacity=0;return}
+ const i=+r.dataset.i,d=D[i];tip.innerHTML=`<b>${d.w}</b><br>주간 매출 ${f(d.v)}만 원${i?`<br>전주 대비 +${pct(D[i-1].v,d.v)}%<br>누적 +${pct(D[0].v,d.v)}%`:""}`;
+ tip.style.left=Math.min(e.clientX+14,innerWidth-190)+"px";tip.style.top=(e.clientY+14)+"px";tip.style.opacity=1});
+svg.addEventListener("pointerleave",()=>tip.style.opacity=0);
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body></html>
