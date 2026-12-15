@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>첫 달 주간 성장 그래프</title>
-<meta name="claude:search" content="사업 시작 후 첫 한 달 동안 매주 약 20%씩 성장해 누적 79% 넘게 성장한 흐름을 보여주는 선 그래프입니다. 주차별 매출과 전주 대비 성장률을 마우스로 확인하고 표로도 볼 수 있습니다. 흰 바탕에 검은 선, 노란 강조 한 곳의 깔끔한 리포트 스타일입니다.">
+<meta name="claude:search" content="사업 시작 후 첫 한 달 동안 매주 약 20%씩 성장해 누적 79% 넘게 성장한 흐름을 보여주는 막대 그래프입니다. 주차별 누적 성장률을 막대로, 전주 대비 성장률을 함께 보여주며 표로도 볼 수 있습니다. 흰 바탕에 검은 막대, 노란 강조 한 곳의 깔끔한 리포트 스타일입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f0f0ee);--mute:light-dark(#5f5f5c,#a3a39e);--plane:light-dark(#d8d8d4,#2c2c2a);--grid:light-dark(#e6e6e2,#333331);--line:light-dark(#111111,#f0f0ee);--hi:#ffe600}
@@ -28,16 +28,16 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 </style></head><body>
 <main>
 <h1>첫 달, 매주 약 20%씩 성장해 누적 79.3% 성장</h1>
-<p class="lede">사업 시작 1주차 주간 매출 1,000만 원에서 4주차 1,793만 원으로 늘었습니다. 주당 20~23.5%의 성장이 세 번 복리로 쌓인 결과입니다.</p>
+<p class="lede">1주차를 기준으로 4주차까지 79.3% 성장했습니다. 주당 20~23.5%의 성장이 세 번 복리로 쌓인 결과입니다.</p>
 <div class="kpis">
  <div class="kpi main"><b>+79.3%</b><span>1주차 대비 4주차 성장</span></div>
  <div class="kpi"><b>+21.5%</b><span>주평균 성장률 (복리)</span></div>
- <div class="kpi"><b>1,793만 원</b><span>4주차 주간 매출</span></div>
+ <div class="kpi"><b>20~23.5%</b><span>주간 성장률 범위</span></div>
 </div>
-<div class="plate"><svg id="c" role="img" aria-label="주차별 주간 매출 선 그래프: 1주차 1,000만 원, 2주차 1,210만 원, 3주차 1,452만 원, 4주차 1,793만 원"></svg></div>
-<p class="note">예시 수치입니다. 주간 매출(만 원) 기준, 선 사이 숫자는 전주 대비 성장률.</p>
+<div class="plate"><svg id="c" role="img" aria-label="주차별 누적 성장률 막대 그래프: 1주차 기준 0%, 2주차 +21.0%, 3주차 +45.2%, 4주차 +79.3%"></svg></div>
+<p class="note">예시 수치입니다. 막대는 1주차 대비 누적 성장률, 막대 아래 작은 숫자는 전주 대비 성장률.</p>
 <details><summary>표로 보기</summary>
-<table><thead><tr><th>주차</th><th>주간 매출(만 원)</th><th>전주 대비</th><th>1주차 대비 누적</th></tr></thead><tbody id="tb"></tbody></table>
+<table><thead><tr><th>주차</th><th>전주 대비</th><th>1주차 대비 누적</th></tr></thead><tbody id="tb"></tbody></table>
 </details>
 </main>
 <div class="tip" id="tip"></div>
@@ -46,28 +46,25 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 const D=[{w:"1주차",v:1000},{w:"2주차",v:1210},{w:"3주차",v:1452},{w:"4주차",v:1793}];
 const f=n=>n.toLocaleString("ko-KR");
 const pct=(a,b)=>((b/a-1)*100).toFixed(1);
-document.getElementById("tb").innerHTML=D.map((d,i)=>`<tr><td>${d.w}</td><td>${f(d.v)}</td><td>${i?"+"+pct(D[i-1].v,d.v)+"%":"–"}</td><td>${i?"+"+pct(D[0].v,d.v)+"%":"기준"}</td></tr>`).join("");
+document.getElementById("tb").innerHTML=D.map((d,i)=>`<tr><td>${d.w}</td><td>${i?"+"+pct(D[i-1].v,d.v)+"%":"–"}</td><td>${i?"+"+pct(D[0].v,d.v)+"%":"기준"}</td></tr>`).join("");
 const svg=document.getElementById("c"),tip=document.getElementById("tip"),NS="http://www.w3.org/2000/svg";
 function draw(){
- const W=svg.clientWidth,H=svg.clientHeight,m={l:52,r:28,t:36,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b;
- const ymax=2000,x=i=>m.l+iw*(i/(D.length-1)),y=v=>m.t+ih*(1-v/ymax);
+ const W=svg.clientWidth,H=svg.clientHeight,m={l:48,r:12,t:36,b:56},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const ymax=100,y=v=>m.t+ih*(1-v/ymax),bw=iw/D.length,w=Math.min(bw*.56,120);
  let s="";
- for(let t=0;t<=ymax;t+=500)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="${t?1:1.5}"/><text class="ax" x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${f(t)}</text>`;
- const pts=D.map((d,i)=>[x(i),y(d.v)]);
- s+=`<path d="M${pts.map(p=>p.join(",")).join("L")}L${x(D.length-1)},${y(0)}L${x(0)},${y(0)}Z" fill="var(--line)" opacity=".07"/>`;
- s+=`<path d="M${pts.map(p=>p.join(",")).join("L")}" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ for(let t=0;t<=ymax;t+=25)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="${t?1:1.5}"/><text class="ax" x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${t}%</text>`;
  D.forEach((d,i)=>{
-  if(i){const mx=(pts[i-1][0]+pts[i][0])/2,my=(pts[i-1][1]+pts[i][1])/2;s+=`<text class="g" x="${mx}" y="${my+22}" text-anchor="middle">+${pct(D[i-1].v,d.v)}%</text>`}
-  const last=i===D.length-1;
-  s+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${last?8:5.5}" fill="${last?"var(--hi)":"var(--line)"}" stroke="var(--plane)" stroke-width="2"/>`;
-  s+=`<text class="val" x="${pts[i][0]}" y="${pts[i][1]-16}" text-anchor="${i===0?"start":last?"end":"middle"}">${f(d.v)}</text>`;
-  s+=`<text class="ax" x="${pts[i][0]}" y="${H-m.b+22}" text-anchor="${i===0?"start":last?"end":"middle"}">${d.w}</text>`;
-  s+=`<rect data-i="${i}" x="${pts[i][0]-iw/(D.length-1)/2}" y="${m.t}" width="${iw/(D.length-1)}" height="${ih}" fill="transparent"/>`;
+  const c=+pct(D[0].v,d.v),cx=m.l+bw*i+bw/2,last=i===D.length-1,top=y(c),h=y(0)-top;
+  if(h>0)s+=`<path d="M${cx-w/2},${y(0)}V${top+4}Q${cx-w/2},${top} ${cx-w/2+4},${top}H${cx+w/2-4}Q${cx+w/2},${top} ${cx+w/2},${top+4}V${y(0)}Z" fill="${last?"var(--hi)":"var(--line)"}"${last?' stroke="var(--line)" stroke-width="1.5"':""}/>`;
+  s+=`<text class="val" x="${cx}" y="${top-10}" text-anchor="middle">${i?"+"+c.toFixed(1)+"%":"기준 0%"}</text>`;
+  s+=`<text class="ax" x="${cx}" y="${H-m.b+22}" text-anchor="middle">${d.w}</text>`;
+  if(i)s+=`<text class="g" x="${cx}" y="${H-m.b+42}" text-anchor="middle">전주 +${pct(D[i-1].v,d.v)}%</text>`;
+  s+=`<rect data-i="${i}" x="${m.l+bw*i}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent"/>`;
  });
  svg.innerHTML=s;
 }
 svg.addEventListener("pointermove",e=>{const r=e.target.closest("rect[data-i]");if(!r){tip.style.opacity=0;return}
- const i=+r.dataset.i,d=D[i];tip.innerHTML=`<b>${d.w}</b><br>주간 매출 ${f(d.v)}만 원${i?`<br>전주 대비 +${pct(D[i-1].v,d.v)}%<br>누적 +${pct(D[0].v,d.v)}%`:""}`;
+ const i=+r.dataset.i,d=D[i];tip.innerHTML=`<b>${d.w}</b><br>${i?`전주 대비 +${pct(D[i-1].v,d.v)}%<br>1주차 대비 누적 +${pct(D[0].v,d.v)}%`:"기준 주차"}`;
  tip.style.left=Math.min(e.clientX+14,innerWidth-190)+"px";tip.style.top=(e.clientY+14)+"px";tip.style.opacity=1});
 svg.addEventListener("pointerleave",()=>tip.style.opacity=0);
 const ro=new ResizeObserver(draw);ro.observe(svg);
